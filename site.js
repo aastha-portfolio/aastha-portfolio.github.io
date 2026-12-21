@@ -209,3 +209,98 @@ if (!reduce && !touch) {
   }, { passive: true });
 }
 
+
+// by hand vs automated: the same five jobs land on both phones at the same moment
+const vs = document.querySelector('[data-vs]');
+if (vs) {
+  const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+  const I = {
+    back: svg('<path d="M15 4l-8 8 8 8"/>'), down: svg('<path d="M5 9l7 7 7-7"/>'), plus: svg('<path d="M12 4v16M4 12h16"/>'),
+    edit: svg('<path d="M20 13v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h5"/><path d="M10 14l1-4 8-8 3 3-8 8z"/>'),
+    cam: svg('<path d="M3 8a2 2 0 0 1 2-2h2l2-3h6l2 3h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>'),
+    find: svg('<circle cx="11" cy="11" r="7.5"/><path d="M17 17l4 4"/>'), menu: svg('<path d="M3 6h18M3 12h18M3 18h18"/>'),
+    home: svg('<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>'), reel: svg('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 8.5l6 3.5-6 3.5z"/>'),
+    send: svg('<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>'), heart: svg('<path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/>'),
+    grid: svg('<rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>'),
+    tag: svg('<path d="M4 5h4l4-3 4 3h4v16H4z"/><circle cx="12" cy="11" r="2.5"/><path d="M7.500 18c1-3 8-3 9 0"/>'),
+    clip: svg('<path d="M4 3h16v18H4z M10 8v8l6-4z" fill-rule="evenodd"/>'),
+    ver: '<svg class="i-ver" viewBox="0 0 24 24"><path d="M12 1l3 2.500 3.800-.4 1 3.700 3.200 2-1.500 3.400 1.500 3.500-3.200 2-1 3.700-3.800-.4L12 23l-3-2.500-3.800.4-1-3.700-3.200-2 1.500-3.500L1 8.800l3.200-2 1-3.700 3.800.4z"/><path d="M7.500 12.200l3 3 6-6.200" fill="none" stroke="#fff" stroke-width="2.200"/></svg>',
+  };
+  const ME = 'assets/pg-face.jpg', C = ['#6d7cff', '#ff7aa8', '#1aa87a', '#f0a020', '#8a5cf0'];
+  const N = ['riya.k', 'dev.builds', 'ananya_s', 'kabir.eats', 'the.tara'];
+  const R = ['pg-6platforms', 'pg-500k', 'pg-20posts', 'pg-2channels', 'piyush-4'];
+  const scenes = [
+    { view: 'inbox', unread: true, say: ['price kya hai?', 'do you do collabs?', 'which mic is this?', 'where do i start?', 'loved this reel!'],
+      ok: ['You: sent you the details!', 'You: yes! what’s the idea?', 'You: here’s the link', 'You: start with this one', 'You: thank youu'], sum: 'replied' },
+    { view: 'comments', say: ['link pls', 'LINK', 'send the link', 'link??', 'need this'], sum: 'links sent' },
+    { view: 'inbox', tag: true, unread: true, say: ['how much for a video?', 'can we collab?', 'can we get on a call?', 'need this for my brand', 'what are your rates?'], sum: 'leads saved' },
+    { view: 'inbox', say: ['Seen 3d ago', 'You: any update? · 5d', 'Seen on Monday', 'said “next week” · 8d', 'Seen 4d ago'],
+      ok: Array(5).fill('You: hey, still up for this?'), sum: 'followed up' },
+    { view: 'profile', sum: 'posted' },
+  ];
+  const av = i => `<span class="i-av st" style="--c:${C[i]}"><s>${N[i][0].toUpperCase()}</s></span>`;
+  const status = '<div class="i-sb"><span data-clock2>9:00</span><span><i></i></span></div>';
+  const nav = on => `<div class="i-nv">${I.home}${I.reel}${I.send}${I.find}<img class="${on}" src="${ME}" alt=""></div>`;
+  const views = {
+    inbox: s => status + `<div class="i-hd">${I.back}<b>piyush.glitch ${I.down}</b>${I.edit}</div><div class="i-se">${I.find}Search</div>
+      <div class="i-tb"><span>Primary</span><span>General</span><span>Requests</span></div><div class="i-ls">` +
+      s.say.map((m, i) => `<div class="i-dm${s.unread ? ' un' : ''}" data-job>${av(i)}<p><span>${N[i]}</span><em>${m}${s.unread ? ' · 1m' : ''}</em></p><span class="i-rt">${I.cam}</span></div>`).join('') + '</div>' + nav(''),
+    comments: s => `<div class="i-vid"><img src="assets/reels/pg-6platforms.jpg" alt=""></div><div class="i-sh"><h4>Comments</h4><div class="i-ls">` +
+      s.say.map((m, i) => `<div class="i-cm" data-job>${av(i)}<p><b>${N[i]} <small>1m</small></b><span>${m}</span><span class="i-rp">Reply</span></p>${I.heart}</div>`).join('') +
+      `</div><div class="i-cp"><img src="${ME}" alt=""><span data-cp>Add a comment…</span></div></div>`,
+    profile: () => status + `<div class="i-hd">${I.plus}<b>piyush.glitch ${I.ver}</b>${I.menu}</div>
+      <div class="i-pf"><span class="i-av st"><img src="${ME}" alt=""></span><div><b>Piyush Singh</b><div class="i-nm"><span><strong data-posts>803</strong>posts</span><span><strong>116K</strong>followers</span><span><strong>1,909</strong>following</span></div></div></div>
+      <div class="i-bio">Founder <i>@draftly.space</i><br>I break down how I build &amp; grow products</div>
+      <div class="i-bt"><span>Edit profile</span><span>Share profile</span></div>
+      <div class="i-gt"><span>${I.grid}</span><span>${I.reel}</span><span>${I.tag}</span></div><div class="i-gr">` +
+      R.map(() => '<div data-job>draft</div>').join('') + `<div><img src="assets/reels/pg-zelva.jpg" alt="">${I.clip}</div></div>` + nav('on'),
+  };
+  const tabs = [...vs.querySelectorAll('.vs-tabs button')];
+  const sides = ['p-man', 'p-bot'].map(k => {
+    const el = vs.querySelector('.' + k);
+    return { body: el.querySelector('[data-body]'), sum: el.querySelector('[data-done]') };
+  });
+  let at = 0, timers = [], on = false;
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const count = (side, n, s) => { side.sum.textContent = `${n} of 5 ${s.sum}`; };
+  function build(s, side) { side.body.innerHTML = views[s.view](s); side.jobs = [...side.body.querySelectorAll('[data-job]')]; count(side, 0, s); }
+  function mark(side, i, s, state) {
+    const j = side.jobs[i], ok = state === 'ok';
+    if (s.view === 'inbox') {
+      const em = j.querySelector('em');
+      if (s.tag) { if (ok) { j.querySelector('p span').insertAdjacentHTML('beforeend', '<span class="i-tag">Lead</span>'); j.classList.remove('un'); } }
+      else if (ok) { em.textContent = s.ok[i] + ' · now'; j.classList.remove('un'); }
+      else em.innerHTML = '<u>Draft:</u> hey, so…';
+    } else if (s.view === 'comments') {
+      const cp = side.body.querySelector('[data-cp]');
+      if (ok) { const r = j.querySelector('.i-rp'); r.className = 'i-rp yes'; r.innerHTML = `<img src="${ME}" alt="">check your dms 🤍`; cp.textContent = 'Add a comment…'; }
+      else cp.textContent = `@${N[i]} hey, i’ll se`;
+    } else if (ok) {
+      j.innerHTML = `<img src="assets/reels/${R[i]}.jpg" alt="">${I.clip}`;
+      side.body.querySelector('[data-posts]').textContent = 804 + i;
+    } else j.textContent = 'uploading…';
+    if (ok) { count(side, i + 1, s); if (s.view === 'inbox' && !reduce) { j.classList.add('hit'); later(() => j.classList.remove('hit'), 700); } }
+  }
+  function play(n) {
+    stop(); at = n;
+    const s = scenes[n], [man, bot] = sides;
+    tabs.forEach((b, i) => { b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', i === n); });
+    const bar = tabs[n].parentElement;
+    bar.scrollTo({ left: tabs[n].offsetLeft - bar.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+    sides.forEach(x => build(s, x));
+    if (reduce) { mark(man, 0, s, 'ok'); for (let i = 0; i < 5; i++) mark(bot, i, s, 'ok'); return; }
+    for (let i = 0; i < 5; i++) later(() => mark(bot, i, s, 'ok'), 1100 + i * 420);
+    later(() => mark(man, 0, s, 'now'), 1100);
+    later(() => mark(man, 0, s, 'ok'), 4100);
+    later(() => mark(man, 1, s, 'now'), 4700);
+    for (let m = 1; m < 7; m++) later(() => vs.querySelectorAll('[data-clock2]').forEach(c => { c.textContent = '9:0' + m; }), m * 1000);
+    later(() => play((n + 1) % scenes.length), 7200);
+  }
+  tabs.forEach((b, i) => b.addEventListener('click', () => play(i)));
+  play(0); stop();
+  new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && !on) { on = true; play(at); }
+    else if (!e.isIntersecting && on) { on = false; stop(); }
+  }), { threshold: .15 }).observe(vs);
+}
