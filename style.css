@@ -1013,6 +1013,6 @@ h3{font-weight:700;font-size:20px;letter-spacing:-.02em}
 @media (max-width:780px){.mark{gap:7px}.mk-s{width:28px;height:28px}.mk-w{width:104px}}
 @media (max-width:480px){.mk-w{display:none}.mk-s{width:34px;height:34px}}
 
-/* id card photo */
-.idc-ph img{inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 0;filter:brightness(1.14)}
-@media (max-width:780px){.idc-ph img{width:100%;left:0}}
+/* menu stays on one line at every width */
+.bar nav a{white-space:nowrap}
+@media (min-width:781px) and (max-width:960px){.bar nav{gap:0}.bar nav a{padding:9px 10px;font-size:12.5px}.mk-w{width:126px}.bar .snd{white-space:nowrap;flex:none}}
