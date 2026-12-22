@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aastha.portfolio 🍄</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<meta name="description" content="ai automations for creators and brands: dm + comment replies, lead sheets, follow-ups, scheduled posting and reports. plus the reels, design and strategy around them.">
-<meta property="og:title" content="aastha.portfolio 🍄 | ai automations for social media">
-<meta property="og:description" content="ai automations for creators and brands: dm + comment replies, lead sheets, follow-ups, scheduled posting and reports. plus the reels, design and strategy around them.">
+<meta name="description" content="social media manager for brands, agencies, creators and celebrities. strategy, reels, design and daily account management, with automations handling the repetitive work.">
+<meta property="og:title" content="aastha.portfolio 🍄 | social media manager">
+<meta property="og:description" content="social media manager for brands, agencies, creators and celebrities. strategy, reels, design and daily account management, with automations handling the repetitive work.">
 <meta property="og:image" content="https://aastha-portfolio.github.io/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,10 +17,12 @@
 <meta name="theme-color" content="#f2f3f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Chango&family=DynaPuff:wght@700&family=Titan+One&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=45">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
+<canvas class="ink" data-ink aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="wob1"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
   <filter id="wob2"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
@@ -32,59 +34,52 @@
   <a href="#top" class="mark">aastha<span>.</span></a>
   <nav aria-label="main">
     <a href="#about" class="opt">about</a>
+    <a href="#work">work</a>
     <a href="#services">services</a>
     <a href="#automations" class="opt">live demo</a>
-    <a href="#work">work</a>
     <a href="#contact">contact</a>
   </nav>
-  <div class="status"><i></i><span>open for work</span><span class="clock" data-clock>delhi --:--</span></div>
+  <button class="snd" type="button" data-sound aria-pressed="false" aria-label="background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-t>music off</span></button>
 </header>
 
 <main id="top">
 
-<!-- 01 hero -->
-<section class="hero" aria-labelledby="h1">
-  <div class="dots" aria-hidden="true"></div>
-
-  <!-- floating 3d glass keys -->
-  <div class="key k2" aria-hidden="true"><span>✦</span></div>
-  <div class="orb o1" aria-hidden="true"></div>
-
-  <figure class="hero-me">
-    <img src="assets/me/v3/sunny.webp" alt="aastha smiling at the camera in the sun" width="935" height="1000">
-    <span class="ht" aria-hidden="true"></span>
-    <svg class="doodle" viewBox="0 0 935 1000" aria-hidden="true">
-      <path d="M462 0 l-22 -104 l68 58 l44 -86 l46 86 l70 -54 l-20 106 c-62 14 -124 12 -186 -6z"/>
-      <path class="b" d="M150 262 c30 40 62 52 116 46 M266 308 l-30 -22 M266 308 l-26 24"/>
-      <path class="y" d="M112 420 l16 44 l46 2 l-36 29 l13 45 l-39 -26 l-39 26 l13 -45 l-36 -29 l46 -2z"/>
-      <path d="M780 120 l46 -34 M812 184 l56 -16 M832 250 l54 4"/>
-      <text x="16" y="180" transform="rotate(-7 16 180)">main character</text>
-      <text x="56" y="238" transform="rotate(-7 56 238)" class="sm">(obviously)</text>
-    </svg>
-    <div class="hl-row">
-          <div class="yr" aria-hidden="true">20<br>26</div>
-          <p class="sw">think automation,<br><em>think aastha</em></p>
+<!-- 01 intro: a desk of papers on clouds -->
+<section class="intro" aria-labelledby="h1">
+  <canvas class="sky" data-sky aria-hidden="true"></canvas>
+  <div class="desk" data-desk>
+    <div class="pp grid-pg" style="--o:0" aria-hidden="true"><b></b></div>
+    <div class="pp kraft" style="--o:1" data-drag>
+      <h1 id="h1"><span class="t1">social media</span> <span class="t2">manager<svg viewBox="0 0 400 40" aria-hidden="true"><path d="M6 26c90-18 260-24 388-14-120 0-230 6-300 20"/></svg></span></h1>
+      <p class="t3">for brands, agencies,<br>creators + celebrities</p>
+    </div>
+    <div class="pp idc" style="--o:2" data-drag>
+      <div class="idc-in">
+        <div class="idc-ph"><svg class="spk" viewBox="0 0 200 200" aria-hidden="true"><path d="M96 70L82 2l34 62zM118 66L146 0l-4 74zM74 82L10 40l48 58zM60 104L0 112l62 20zM64 134L22 180l58-32z"/></svg><span><img src="assets/me/v3/sunny.webp" alt="aastha smiling at the camera in the sun" width="935" height="1000"><u aria-hidden="true"></u></span></div>
+        <div class="idc-tx">
+          <p class="idc-nm">AASTHA</p>
+          <p class="idc-sm"><a href="mailto:aastharajputwork@gmail.com">aastharajputwork@gmail.com</a> · <a href="https://www.instagram.com/graciensylph/" target="_blank" rel="noopener">@graciensylph</a></p>
+          <dl><div><dt>role</dt><dd>social media manager</dd></div><div><dt>since</dt><dd>2020</dd></div><div><dt>status</dt><dd class="ok">open for work</dd></div></dl>
+          <p class="idc-bio">i run your handles end to end: strategy, reels, design, replies. automations do the boring bits.</p>
         </div>
-  </figure>
-
-  <div class="wrap hero-in">
-    <div class="hero-meta mono"><span>[ 2026 ]</span><span>aastha singh rajput · ai automations for social media</span><span>delhi · remote ok</span></div>
-
-    <h1 id="h1" class="hero-title"><span class="sr">aastha singh rajput builds ai automations for social media</span><span aria-hidden="true">auto<em>m</em><b>ations</b></span></h1>
-    <div class="hero-say">
-      <p class="lede">i'm aastha. i use ai to automate the work behind your socials: replies, leads, follow-ups, posting, reports.</p>
-      <div class="ctas">
-        <a class="btn solid" href="#automations">try a live one</a>
-        <a class="btn ghost glass" href="mailto:aastharajputwork@gmail.com?subject=automate%20this%20for%20me">automate mine</a>
       </div>
     </div>
-
-    <div class="hero-stage">
-      <div class="hero-left">
-        
-      </div>
-
-      <div class="folder big" data-folder tabindex="0" aria-label="folder of automations, hover or tap to open">
+    <div class="pp slip" style="--o:3" data-drag>
+      <svg class="clip" viewBox="0 0 60 130" aria-hidden="true"><path d="M44 34v62a14 14 0 0 1-28 0V26a10 10 0 0 1 20 0v64a5 5 0 0 1-10 0V38"/></svg>
+      <h2>accounts i run</h2>
+      <ul>
+        <li><b>116k</b><span>@piyush.glitch</span></li>
+        <li><b>29k</b><span>@base.learn</span></li>
+        <li><b>6.1k</b><span>@newindianstatement</span></li>
+      </ul>
+      <h2>views</h2>
+      <ul>
+        <li><b>26m</b><span>share if you care</span></li>
+        <li><b>21m</b><span>draftly.space</span></li>
+      </ul>
+      <a class="slip-go" href="#work">see the work →</a>
+    </div>
+    <div class="pp fold-w" style="--o:4"><div class="folder big" data-folder tabindex="0" aria-label="folder of automations, hover or tap to open">
         <div class="f-back"></div>
         <div class="cards">
           <a class="rule" href="#automations" style="--i:0"><span class="mono">when</span><b>a dm lands</b><span class="mono">then</span><em>it gets a reply</em></a>
@@ -95,28 +90,46 @@
           <a class="rule" href="#automations" style="--i:5"><span class="mono">when</span><b>the day ends</b><span class="mono">then</span><em>you get a report</em></a>
         </div>
         <div class="f-front glass"><span class="mono">runs while you sleep</span><span class="mono">open ↑</span></div>
-      </div>
-
-      <div class="hero-right">
-        <p class="plain">and the human part,<br>also me</p>
-        <ul class="pill-list">
-          <li>strategy + planning</li><li>reels + editing</li><li>motion design</li><li>brand management</li>
-        </ul>
-      </div>
+      </div></div>
+    <div class="pp side" style="--o:5">
+      <h2>made with</h2>
+      <ul class="tl"><li style="--f:#0b2f4a;--k:#2fd3e0"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></svg></span>canva</li><li style="--f:#26262b;--k:#ff7262"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span>figma</li><li style="--f:#23203a;--k:#ffb35c"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.621 0 5.977.004c-1.37 0-2.756.345-3.762 1.11a4.925 4.925 0 0 0-1.61 2.003C.233 3.93 0 5.02 0 5.951l.012 12.2c.002 1.604.479 3.057 1.461 4.112.984 1.056 2.462 1.683 4.331 1.691L16.856 24c1.26.005 3.095-.036 4.303-.714 1.075-.605 2.025-1.556 2.497-2.984.278-.84.345-2.084.344-3.147l-.021-11.13c-.002-.888-.15-2.023-.547-2.934-.425-.976-1.181-1.815-2.322-2.425C20.353.26 19.123 0 17.622 0zm0 .93c1.378 0 2.538.295 3.04.565.977.523 1.544 1.166 1.889 1.96.315.721.47 1.793.473 2.572l.018 11.13c.002 1.013-.097 2.257-.298 2.86-.396 1.202-1.146 1.946-2.063 2.462-.814.457-2.612.593-3.82.588l-11.05-.044c-1.657-.007-2.832-.534-3.626-1.386-.792-.851-1.212-2.06-1.212-3.485L.999 5.95c0-.829.196-1.827.474-2.437.345-.757.75-1.207 1.365-1.674C3.585 1.27 4.868.97 6.08.97zm-5.66 3.423c-1.976.089-3.204 1.658-3.214 3.29.019 1.443 1.635 3.481 2.884 4.53.12.099.154.109.33.18.062.025.198-.047.327-.135.36-.245.993-.947 1.648-1.738a7.67 7.67 0 0 0 1.031-1.683c.409-.89.261-1.599.235-1.888a3.983 3.983 0 0 0-.99-1.692 3.36 3.36 0 0 0-2.251-.864zm4.172 7.922a10.185 10.185 0 0 0-3.244.61c-.15.058-.26.1-.374.17-.057.036-.11.135-.105.292.017.433.29 1.278.624 2.27.384 1.135 1.066 2.27 1.844 2.74a3.23 3.23 0 0 0 2.53.342c.832-.243 1.595-.868 1.962-1.546.986-1.818.19-3.548-1.121-4.417-.447-.296-1.133-.445-1.89-.46-.074 0-.15-.002-.226-.001zm-8.432.038a6.201 6.201 0 0 0-.752.047c-.596.078-.932.273-1.29.51a3.177 3.177 0 0 0-1.365 1.979c-.075.552-.086 1.053.033 1.507.433 1.389 1.326 2.222 2.847 2.452.636.028 1.37-.063 1.99-.45 1.269-.782 2.08-3.17 2.412-4.742.053-.176.035-.357-.013-.42-.005-.067-.044-.113-.19-.183-.398-.192-1.32-.417-2.375-.6a7.68 7.68 0 0 0-1.297-.1z"/></svg></span>davinci</li><li style="--f:#3a0f33;--k:#ff6bb5"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span>insights</li></ul>
+      <div class="ctas"><a class="btn solid" href="#contact">work with me</a><a class="btn ghost" href="#services">see how i work</a></div>
     </div>
+    <span class="tape tp1" aria-hidden="true"></span><span class="tape tp2" aria-hidden="true"></span>
+    <svg class="glow" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 0c8 62 30 90 100 100-70 10-92 38-100 100-8-62-30-90-100-100C70 90 92 62 100 0z"/></svg>
   </div>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-track">
-  <span>ai automations</span><b>✦</b><span>dm + comment replies</span><b>✦</b><span>lead sheets</span><b>✦</b><span>follow-ups</span><b>✦</b><span>scheduled posting</span><b>✦</b><span>reports</span><b>✦</b><span>116k followers managed</span><b>✦</b><span>26m animation views</span><b>✦</b><span>21m organic views</span><b>✦</b>
-  <span>ai automations</span><b>✦</b><span>dm + comment replies</span><b>✦</b><span>lead sheets</span><b>✦</b><span>follow-ups</span><b>✦</b><span>scheduled posting</span><b>✦</b><span>reports</span><b>✦</b><span>116k followers managed</span><b>✦</b><span>26m animation views</span><b>✦</b><span>21m organic views</span><b>✦</b>
+  <span>social media management</span><b>✦</b><span>116k followers managed</span><b>✦</b><span>content strategy</span><b>✦</b><span>26m animation views</span><b>✦</b><span>reels + editing</span><b>✦</b><span>21m organic views</span><b>✦</b><span>design + motion</span><b>✦</b><span>campaigns</span><b>✦</b><span>ai automations</span><b>✦</b>
+  <span>social media management</span><b>✦</b><span>116k followers managed</span><b>✦</b><span>content strategy</span><b>✦</b><span>26m animation views</span><b>✦</b><span>reels + editing</span><b>✦</b><span>21m organic views</span><b>✦</b><span>design + motion</span><b>✦</b><span>campaigns</span><b>✦</b><span>ai automations</span><b>✦</b>
 </div></div>
 
 <!-- 01 about -->
 <section id="about" class="about" aria-labelledby="ab-h">
   <div class="wrap about-in">
-    <div class="collage" data-collage aria-label="aastha in front of srcc, with the logos of ca, cfa, l.e.k. consulting, ycp and acclime">
-      <img class="srcc-bw" style="--d:.35" src="assets/paper/srcc-bw.webp" alt="shri ram college of commerce, in black and white" width="1100" height="610" loading="lazy">
+    <div class="about-copy">
+      <h2 id="ab-h">hii, i'm aastha.</h2>
+      <p>i run social media accounts, start to finish: the plan, the reels, the design, the replies and the numbers.</p>
+      <p>i've been at it since 2020. i joined new indian statement as a writer, moved into design, and ended up running the whole account.</p>
+      <div class="box-say box-only" data-say aria-live="polite"><b>what's inside?</b><p>the rest of me. go on, pick something up.</p></div>
+      <div class="box-chips box-only"><button type="button" data-pick="srcc" aria-pressed="false" title="srcc photo: ratedh2k, cc by-sa 4.0">srcc</button><button type="button" data-pick="book" aria-pressed="false">my book</button><button type="button" data-pick="consulting" aria-pressed="false">consulting</button><button type="button" data-pick="cases" aria-pressed="false">case comps</button><button type="button" data-pick="ca" aria-pressed="false">ca</button><button type="button" data-pick="cfa" aria-pressed="false">cfa</button><button type="button" data-pick="writing" aria-pressed="false">writing</button><button type="button" data-pick="music" aria-pressed="false">music</button><button type="button" data-pick="me" aria-pressed="false">me</button><button type="button" class="sfx" data-sfx aria-pressed="true">sounds on</button></div>
+      <div class="box-off">
+        <p>off instagram: srcc for college, ca intermediate and cfa level 1, consulting at ycp and acclime, and l.e.k. consulting is next. so yes, i read your numbers too.</p>
+        <div class="book glass">
+        <img class="book-cover" src="assets/book-cover.webp" alt="cover of inside a paper doll by aastha rajput" width="360" height="576" loading="lazy">
+        <div>
+          <p class="mono small">also, i wrote a book at 13</p>
+          <p><b>inside a paper doll</b> — hardcover, woven words publishers, 2020. 5.0★ on amazon.in.</p>
+          <a class="ulink" href="https://www.amazon.in/dp/9388762134" target="_blank" rel="noopener">find it on amazon</a>
+        </div>
+      </div>
+      </div>
+    </div>
+    <div class="stage box-only" data-box><canvas aria-label="a cardboard box of aastha's things, in 3d"></canvas></div>
+    <div class="collage box-off" data-collage aria-label="aastha in front of srcc, with the logos of ca, cfa, l.e.k. consulting, ycp and acclime">
+      <img class="srcc-bw" style="--d:.35" src="assets/paper/srcc-bw.webp" alt="shri ram college of commerce, in black and white" title="photo: ratedh2k, cc by-sa 4.0" width="1100" height="610" loading="lazy">
       <span class="lg pw l-ca" style="--d:.7"><img src="assets/logos/ca.png" alt="ca india"><em>pursuing</em></span>
       <span class="lg pw2 l-cfa" style="--d:.6"><img src="assets/logos/cfa.png" alt="cfa institute"><em>pursuing</em></span>
       <span class="lg pw l-lek" style="--d:.85"><img src="assets/logos/lek.png" alt="l.e.k. consulting"><em>incoming</em></span>
@@ -129,117 +142,16 @@
           <path d="M330 40 l-30 -24 M380 20 l-6 -36 M440 26 l18 -32"/>
         </svg>
     </div>
-    <div class="about-copy">
-      <span class="mono idx">[ 01 ] about me</span>
-      <h2 id="ab-h">hii, i'm aastha.</h2>
-      <p>i build ai automations for social media. if there's something you do by hand every single day, i'd like to end that for you.</p>
-      <p>i know the work because i've done it by hand. i've been in social since 2020: started at new indian statement as a writer, moved into design, and ended up running the whole account.</p>
-      <p>off instagram: srcc for college, ca + cfa in progress, consulting at ycp and acclime, and l.e.k. consulting is next. so yes, i read your numbers too.</p>
-      <div class="book glass">
-        <img class="book-cover" src="assets/book-cover.webp" alt="cover of inside a paper doll by aastha rajput" width="360" height="576" loading="lazy">
-        <div>
-          <p class="mono small">also, i wrote a book at 13</p>
-          <p><b>inside a paper doll</b> — hardcover, woven words publishers, 2020. 5.0★ on amazon.in.</p>
-          <a class="ulink" href="https://www.amazon.in/dp/9388762134" target="_blank" rel="noopener">find it on amazon</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 services -->
-<section id="services" class="services" aria-labelledby="sv-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono idx">[ 02 ] what i do</span>
-      <h2 id="sv-h">if you do it every day, <span class="blue">i automate it.</span></h2>
-    </div>
-    <div class="vs" data-vs>
-      <div class="vs-tabs" role="group" aria-label="pick a task">
-        <button type="button">auto-replies</button><button type="button">comment-to-dm</button><button type="button">lead lists</button><button type="button">follow-ups</button><button type="button">scheduled posting</button>
-      </div>
-      <div class="vs-in" aria-hidden="true">
-      <div class="igw p-man">
-        <p class="igl">by hand</p>
-        <div class="ig"><div class="scr" data-body></div></div>
-        <p class="ig-sum"><b data-done></b></p>
-      </div>
-      <div class="igw p-bot">
-        <p class="igl">with my automations</p>
-        <div class="ig"><div class="scr" data-body></div></div>
-        <p class="ig-sum"><b data-done></b></p>
-      </div>
-      </div>
-      <p class="sr">two instagram screens side by side. by hand, one or two of five tasks get done. with automations, all five are done in the same time.</p>
-      <p class="vs-note mono">demo, not real messages. i also set up reports, reminders + ai content pipelines.</p>
-    </div>
-
-    <div class="also-do"><h3>i run the socials around it too</h3>
-      <ul><li>account management</li><li>strategy + calendar</li><li>reels + editing</li><li>motion + design</li><li>campaigns + interviews</li><li>growth check-ins</li></ul></div>
-    <div class="tools">
-      <span class="mono">tools</span>
-      <ul><li>canva</li><li>figma</li><li>davinci resolve</li><li>claude code</li><li>instagram insights</li></ul>
-      <span class="mono">also worked with</span>
-      <ul><li>truly derma</li><li>pmv (shark tank india)</li><li>digileap</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- 03 automations -->
-<section id="automations" class="auto" aria-labelledby="au-h">
-  <div class="auto-grid" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono idx">[ 03 ] live demo</span>
-      <h2 id="au-h">your inbox, on autopilot. <span class="dim">try it: send a dm or a comment.</span></h2>
-    </div>
-
-    <div class="auto-in" data-demo>
-      <div class="phone glass">
-        <div class="ph-head">
-          <span class="ph-av" aria-hidden="true">yb</span>
-          <div class="ph-who"><b>@yourbrand</b><span class="mono">demo inbox · auto mode on</span></div>
-          <div class="ph-mode" role="group" aria-label="message type">
-            <button type="button" class="on" data-mode="dm" aria-pressed="true">dm</button>
-            <button type="button" data-mode="comment" aria-pressed="false">comment</button>
-          </div>
-        </div>
-        <ul class="thread" data-thread aria-live="polite"></ul>
-        <div class="chips" data-chips>
-          <button type="button" data-say="price kya hai?" data-m="dm">price kya hai?</button>
-          <button type="button" data-say="setup" data-m="comment">comment "setup"</button>
-          <button type="button" data-say="do you guys do collabs?" data-m="dm">collab?</button>
-          <button type="button" data-say="my order came broken :(" data-m="dm">order came broken</button>
-          <button type="button" data-say="this is so good 🔥" data-m="comment">this is so good 🔥</button>
-        </div>
-        <form class="composer" data-compose>
-          <label class="sr" for="say">type a message for the demo inbox</label>
-          <input id="say" name="say" type="text" maxlength="120" autocomplete="off" placeholder="type a dm…">
-          <button type="submit" aria-label="send">send <span aria-hidden="true">↑</span></button>
-        </form>
-      </div>
-
-      <div class="flow glass" data-flow>
-        <div class="node in" data-node="in"><span class="mono">01 · trigger</span><b>new <i data-kind>dm</i> lands</b><small class="mono" data-slot="in">waiting for a message…</small></div>
-        <div class="pipe v" data-pipe="1"><i></i></div>
-        <div class="node core" data-node="brain"><span class="mono">02 · brain</span><b>rules + ai check</b><small class="mono" data-slot="brain">intent · keywords · tone</small>
-          <div class="meter" aria-hidden="true"><span data-meter></span></div></div>
-        <div class="pipe v" data-pipe="2"><i></i></div>
-        <div class="outs">
-          <div class="node out" data-node="reply"><span class="mono">03a</span><b>auto-reply</b><small class="mono">faq · price · collab</small></div>
-          <div class="node out" data-node="dm"><span class="mono">03b</span><b>dm the link</b><small class="mono">comment → dm</small></div>
-          <div class="node out hold" data-node="hold"><span class="mono">03c</span><b>hold for you</b><small class="mono">anything unsure</small></div>
-        </div>
-        <p class="flow-log mono" data-slot="log">idle · 0 handled</p>
-      </div>
-    </div>
-
-    <ul class="auto-points">
-      <li><span class="mono">brand-voice replies</span>written in your tone, not a bot's</li>
-      <li><span class="mono">comment-to-dm</span>"comment setup" funnels that actually deliver</li>
-      <li><span class="mono">human in the loop</span>anything unsure is held, never guessed</li>
-      <li><span class="mono">posting on schedule</span>reels go out on time, by code</li>
-    </ul>
+    <template data-about="idle"><b>what's inside?</b><p>the rest of me. go on, pick something up.</p></template>
+    <template data-about="srcc"><b>i go to srcc</b><p>b.com (hons) at shri ram college of commerce, delhi. i’m also president of its financial management association.</p></template>
+    <template data-about="book"><b>i wrote a book at 13</b><p>inside a paper doll. hardcover, woven words publishers, 2020.</p><a class="ulink" href="https://www.amazon.in/dp/9388762134" target="_blank" rel="noopener">find it on amazon</a></template>
+    <template data-about="consulting"><b>the consulting file</b><p>front end strategy consulting intern at ycp, strategy intern at acclime, junior consultant at 180 degrees. l.e.k. is next.</p></template>
+    <template data-about="cases"><b>8th rank, ey cafta 2026</b><p>we finished 8th in india out of 14,000+ teams. also a national finalist at iit roorkee, dtu and lsr.</p></template>
+    <template data-about="ca"><b>ca intermediate</b><p>pursuing it right now, alongside college.</p></template>
+    <template data-about="cfa"><b>cfa level 1 scholar</b><p>the other very long exam.</p></template>
+    <template data-about="writing"><b>i also write</b><p>i started as a writer at new indian statement, and interviewed a few celebrities while i was there.</p></template>
+    <template data-about="music"><b>on repeat: wings</b><p>the album by bts.</p><a class="ulink" href="https://open.spotify.com/search/bts%20wings/albums" target="_blank" rel="noopener">play it on spotify</a></template>
+    <template data-about="me"><b>that's me</b><p>the person who’ll be running your handle.</p><a class="ulink" href="#contact">say hi</a></template>
   </div>
 </section>
 
@@ -247,7 +159,6 @@
 <section id="work" class="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="mono idx">[ 04 ] the work</span>
       <h2 id="work-h">accounts i run. <span class="dim">open one.</span></h2>
       <img class="cut cut-work" src="assets/me/v3/street.webp" alt="aastha smiling on a painted street in a cardigan" width="375" height="900" loading="lazy">
       <span class="ht ht-work" aria-hidden="true"></span>
@@ -338,10 +249,109 @@
           </div>
           <div class="f-front glass"><span class="mono">your_brand</span><span class="f-num">next?</span><span class="mono">slots open · tap to talk</span></div>
         </a>
-        <div class="acct-meta"><h3>your account</h3><p>brands hiring a freelancer, creators who want a manager. tell me what you're building.</p></div>
+        <div class="acct-meta"><h3>your account</h3><p>brands, agencies, creators, celebrities. if it has a handle, i can run it.</p></div>
       </article>
 
     </div>
+  </div>
+</section>
+
+<!-- 02 services -->
+<section id="services" class="services" aria-labelledby="sv-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="pal pal-a" viewBox="0 0 200 130" aria-hidden="true"><path class="pb" d="M52 112c-30 2-44-40-12-48 0-34 46-44 60-18 22-22 58-4 50 24 34 0 34 44 2 42z"/><g class="pe"><circle cx="82" cy="74" r="4.500"/><circle cx="118" cy="74" r="4.500"/></g><path class="pm" d="M92 85c4 7 12 7 16 0"/><circle class="pc" cx="70" cy="85" r="6"/><circle class="pc" cx="130" cy="85" r="6"/></svg><h2 id="sv-h">content gets my time. <span class="blue">the rest runs itself.</span></h2>
+    </div>
+    <div class="vs" data-vs>
+      <div class="vs-tabs" role="group" aria-label="pick a task">
+        <button type="button">auto-replies</button><button type="button">comment-to-dm</button><button type="button">lead lists</button><button type="button">follow-ups</button>
+      </div>
+      <div class="vs-in" aria-hidden="true">
+      <div class="igw p-man">
+        <p class="igl">by hand</p>
+        <div class="ig"><div class="scr" data-body></div></div>
+        <p class="ig-sum"><b data-done></b></p>
+      </div>
+      <div class="igw p-bot">
+        <p class="igl">with my automations</p>
+        <div class="ig"><div class="scr" data-body></div></div>
+        <p class="ig-sum"><b data-done></b></p>
+      </div>
+      </div>
+      <p class="sr">two instagram screens side by side. by hand, one or two of five tasks get done. with automations, all five are done in the same time.</p>
+      <p class="vs-note mono">demo, not real messages. i also set up reports, reminders + ai content pipelines.</p>
+    </div>
+
+    <div class="film-h"><svg class="plane" viewBox="0 0 420 120" aria-hidden="true"><path class="pt" d="M6 96c70 20 96-60 160-46s10 74-24 48 60-84 158-66"/><path class="pp1" d="M392 12l-84 26 30 14 12 30z"/><path class="pp2" d="M392 12l-54 40"/></svg><h2 id="pf-h">one prompt. <span class="blue">every platform.</span></h2></div>
+    <div class="film" data-film>
+      <div class="film-st" data-stage aria-hidden="true"></div>
+      <div class="film-bar"><button type="button" data-play aria-label="pause">❚❚</button><input type="range" min="0" max="1000" value="0" step="1" data-seek aria-label="scrub through the animation"></div>
+      <p class="sr">an animation: one typed prompt becomes a plan, then the same reel is scheduled on instagram, facebook, youtube, threads, linkedin and x for 7pm, while three trial reels test different hooks and the best one is shared to everyone.</p>
+    </div>
+
+    <div class="also-do"><h3>what i take off your plate</h3>
+      <ul><li>account management</li><li>strategy + calendar</li><li>reels + editing</li><li>motion + design</li><li>campaigns + interviews</li><li>growth check-ins</li></ul></div>
+    <div class="tools">
+      <span class="mono">also worked with</span>
+      <ul><li>truly derma</li><li>pmv (shark tank india)</li><li>digileap</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 automations -->
+<section id="automations" class="auto" aria-labelledby="au-h">
+  <div class="auto-grid" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="pal pal-b" viewBox="0 0 200 130" aria-hidden="true"><path class="pb" d="M52 112c-30 2-44-40-12-48 0-34 46-44 60-18 22-22 58-4 50 24 34 0 34 44 2 42z"/><g class="pe"><circle cx="82" cy="74" r="4.500"/><circle cx="118" cy="74" r="4.500"/></g><path class="pm" d="M92 85c4 7 12 7 16 0"/><circle class="pc" cx="70" cy="85" r="6"/><circle class="pc" cx="130" cy="85" r="6"/></svg><h2 id="au-h">your inbox, on autopilot. <span class="dim">try it: send a dm or a comment.</span></h2>
+    </div>
+
+    <div class="auto-in" data-demo>
+      <div class="phone glass">
+        <div class="ph-head">
+          <span class="ph-av" aria-hidden="true">yb</span>
+          <div class="ph-who"><b>@yourbrand</b><span class="mono">demo inbox · auto mode on</span></div>
+          <div class="ph-mode" role="group" aria-label="message type">
+            <button type="button" class="on" data-mode="dm" aria-pressed="true">dm</button>
+            <button type="button" data-mode="comment" aria-pressed="false">comment</button>
+          </div>
+        </div>
+        <ul class="thread" data-thread aria-live="polite"></ul>
+        <div class="chips" data-chips>
+          <button type="button" data-say="price kya hai?" data-m="dm">price kya hai?</button>
+          <button type="button" data-say="setup" data-m="comment">comment "setup"</button>
+          <button type="button" data-say="do you guys do collabs?" data-m="dm">collab?</button>
+          <button type="button" data-say="my order came broken :(" data-m="dm">order came broken</button>
+          <button type="button" data-say="this is so good 🔥" data-m="comment">this is so good 🔥</button>
+        </div>
+        <form class="composer" data-compose>
+          <label class="sr" for="say">type a message for the demo inbox</label>
+          <input id="say" name="say" type="text" maxlength="120" autocomplete="off" placeholder="type a dm…">
+          <button type="submit" aria-label="send">send <span aria-hidden="true">↑</span></button>
+        </form>
+      </div>
+
+      <div class="flow glass" data-flow>
+        <div class="node in" data-node="in"><span class="mono">01 · trigger</span><b>new <i data-kind>dm</i> lands</b><small class="mono" data-slot="in">waiting for a message…</small></div>
+        <div class="pipe v" data-pipe="1"><i></i></div>
+        <div class="node core" data-node="brain"><span class="mono">02 · brain</span><b>rules + ai check</b><small class="mono" data-slot="brain">intent · keywords · tone</small>
+          <div class="meter" aria-hidden="true"><span data-meter></span></div></div>
+        <div class="pipe v" data-pipe="2"><i></i></div>
+        <div class="outs">
+          <div class="node out" data-node="reply"><span class="mono">03a</span><b>auto-reply</b><small class="mono">faq · price · collab</small></div>
+          <div class="node out" data-node="dm"><span class="mono">03b</span><b>dm the link</b><small class="mono">comment → dm</small></div>
+          <div class="node out hold" data-node="hold"><span class="mono">03c</span><b>hold for you</b><small class="mono">anything unsure</small></div>
+        </div>
+        <p class="flow-log mono" data-slot="log">idle · 0 handled</p>
+      </div>
+    </div>
+
+    <ul class="auto-points">
+      <li><span class="mono">brand-voice replies</span>written in your tone, not a bot's</li>
+      <li><span class="mono">comment-to-dm</span>"comment setup" funnels that actually deliver</li>
+      <li><span class="mono">human in the loop</span>anything unsure is held, never guessed</li>
+      <li><span class="mono">posting on schedule</span>reels go out on time, by code</li>
+    </ul>
   </div>
 </section>
 
@@ -351,7 +361,6 @@
   <div class="px-grid" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head">
-      <span class="mono idx">[ 05 ] founding member</span>
       <h2 id="dr-h"><img class="dr-mark" src="assets/logos/draftly-mark.svg" alt="" width="64" height="64">draftly.space <span class="dim">zero to 21m views, organically.</span></h2>
     </div>
     <div class="dr-grid">
@@ -376,7 +385,6 @@
   <div class="wrap">
     <div class="iv-head">
       <div class="sec-head">
-        <span class="mono idx">[ 06 ] interviews</span>
         <h2 id="iv-h">people i've interviewed. <span class="dim">for new indian statement.</span></h2>
         <p class="iv-note">singers, actors, bands, podcasters and creators. i ran the interviews and turned them into covers, reels and posts.</p>
       </div>
@@ -395,49 +403,59 @@
       </figure>
     </div>
     <ul class="wall">
-      <li style="--r:-4deg"><img src="assets/artists/taylor-castro.webp" alt="taylor castro" width="376" height="642" loading="lazy"><p><b>taylor castro</b><span class="mono">singer + actor · cover</span></p></li>
-      <li style="--r:3deg"><img src="assets/artists/carson-rowland.webp" alt="carson rowland" width="531" height="642" loading="lazy"><p><b>carson rowland</b><span class="mono">actor · sweet magnolias</span></p></li>
-      <li style="--r:-2deg"><img src="assets/artists/venserto.webp" alt="venserto" width="352" height="642" loading="lazy"><p><b>venserto</b><span class="mono">math rock artist</span></p></li>
-      <li style="--r:4deg"><img src="assets/artists/anthony-lazaro.webp" alt="anthony lazaro" width="642" height="583" loading="lazy"><p><b>anthony lazaro</b><span class="mono">singer-songwriter</span></p></li>
-      <li style="--r:-3deg"><img src="assets/artists/kapow.webp" alt="kapow! the band" width="401" height="369" loading="lazy"><p><b>kapow!</b><span class="mono">band, delhi · cover</span></p></li>
-      <li style="--r:2deg"><img src="assets/artists/abhijai-singha.webp" alt="abhijai singha" width="557" height="642" loading="lazy"><p><b>abhijai singha</b><span class="mono">illustrator + model · cover</span></p></li>
+      <li style="--r:-4deg"><a href="https://www.instagram.com/taylordaniellecastro/" target="_blank" rel="noopener" aria-label="taylor castro on instagram, 177k followers"><img src="assets/artists/taylor-castro.webp" alt="taylor castro" width="376" height="642" loading="lazy"><p><b>taylor castro</b><span class="mono">singer + actor · cover</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>177k followers</span></p></a></li>
+      <li style="--r:3deg"><a href="https://www.instagram.com/carsonrowland/" target="_blank" rel="noopener" aria-label="carson rowland on instagram, 236k followers"><img src="assets/artists/carson-rowland.webp" alt="carson rowland" width="531" height="642" loading="lazy"><p><b>carson rowland</b><span class="mono">actor · sweet magnolias</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>236k followers</span></p></a></li>
+      <li style="--r:-2deg"><a href="https://www.instagram.com/venserto_/" target="_blank" rel="noopener" aria-label="venserto on instagram, 34.3k followers"><img src="assets/artists/venserto.webp" alt="venserto" width="352" height="642" loading="lazy"><p><b>venserto</b><span class="mono">math rock artist</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>34.3k followers</span></p></a></li>
+      <li style="--r:4deg"><a href="https://www.instagram.com/anthonylazaromusic/" target="_blank" rel="noopener" aria-label="anthony lazaro on instagram, 214k followers"><img src="assets/artists/anthony-lazaro.webp" alt="anthony lazaro" width="642" height="583" loading="lazy"><p><b>anthony lazaro</b><span class="mono">singer-songwriter</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>214k followers</span></p></a></li>
+      <li style="--r:-3deg"><a href="https://www.instagram.com/itskapowtime/" target="_blank" rel="noopener" aria-label="kapow! on instagram, 14.9k followers"><img src="assets/artists/kapow.webp" alt="kapow! the band" width="401" height="369" loading="lazy"><p><b>kapow!</b><span class="mono">band, delhi · cover</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>14.9k followers</span></p></a></li>
+      <li style="--r:2deg"><a href="https://www.instagram.com/abhijai.singha/" target="_blank" rel="noopener" aria-label="abhijai singha on instagram"><img src="assets/artists/abhijai-singha.webp" alt="abhijai singha" width="557" height="642" loading="lazy"><p><b>abhijai singha</b><span class="mono">illustrator + model · cover</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>instagram</span></p></a></li>
       <li style="--r:-4deg"><img src="assets/artists/wabi-sabi.webp" alt="wabi.sabi.society" width="411" height="380" loading="lazy"><p><b>wabi.sabi.society</b><span class="mono">reel feature</span></p></li>
-      <li style="--r:3deg"><img src="assets/artists/loudmouth-ladkis.webp" alt="loudmouth ladkis" width="421" height="642" loading="lazy"><p><b>loudmouth ladkis</b><span class="mono">podcast · cover</span></p></li>
+      <li style="--r:3deg"><a href="https://www.instagram.com/loudmouthladkis/" target="_blank" rel="noopener" aria-label="loudmouth ladkis on instagram, 5.2k followers"><img src="assets/artists/loudmouth-ladkis.webp" alt="loudmouth ladkis" width="421" height="642" loading="lazy"><p><b>loudmouth ladkis</b><span class="mono">podcast · cover</span><span class="fol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle class="d" cx="17.3" cy="6.7" r="1.2"/></svg>5.2k followers</span></p></a></li>
     </ul>
   </div>
 </section>
 
-<!-- 07 contact -->
-<section id="contact" class="contact" aria-labelledby="ct-h">
-  <div class="wrap">
-    <span class="mono idx">[ 07 ] contact</span>
-    <div class="ct-head">
-      <h2 id="ct-h" class="big-h">let's<br><em>work.</em></h2>
-      <figure class="ct-me">
-        <img class="ct-photo" src="assets/me/v3/formal.webp" alt="aastha in a black blazer, her linkedin photo" width="733" height="900" loading="lazy">
-        <span class="ht ht-formal" aria-hidden="true"></span>
-        <svg class="doodle dd-ct" viewBox="0 0 733 900" aria-hidden="true">
-          <path class="y" d="M640 120 l12 34 l36 2 l-28 22 l10 35 l-30 -20 l-30 20 l10 -35 l-28 -22 l36 -2z"/>
-          <path d="M210 70 c-20 -30 -10 -60 20 -70 M260 40 l-4 -44 M320 50 l20 -40"/>
-          <path class="p" d="M80 560 c12 -18 40 -6 26 14 l-26 24 l-26 -24 c-14 -20 14 -32 26 -14z"/>
-          <path class="b" d="M600 420 c40 10 70 40 80 80 M690 300 c18 -8 30 10 18 22 c-14 12 -34 -4 -20 -22 c18 -20 50 -2 44 24"/>
-        </svg>
-      </figure>
-      <div class="ct-note">
-        <p class="hand-note">hi, it's me, but in a blazer.<br>srcc by day, reels by night.<br>and yes, i reply faster<br>than your group chat.</p>
-        <a class="ct-cta" href="mailto:aastharajputwork@gmail.com?subject=let's%20work">slide into my inbox →</a>
-      </div>
+<!-- contact: a scrapbook page -->
+<section id="contact" class="ctc" aria-labelledby="ct-h">
+  <div class="page" data-page>
+    <p class="c-top">you made it to the <b>end</b><small>nice, right?</small></p>
+    <div class="c-roll"><p class="mx"><b class="bl">OFFLINE</b><em><i>but</i> still</em><s>POSTING</s></p>
+      <div class="c-th"><img src="assets/collage/t1.jpg" alt="aastha at a cafe" loading="lazy"><img src="assets/collage/t2.jpg" alt="aastha on a painted street" loading="lazy"><img src="assets/collage/t3.jpg" alt="aastha in glasses and a fur jacket" loading="lazy"><img src="assets/collage/t4.jpg" alt="aastha in a blazer" loading="lazy"></div></div>
+    <figure class="c-me" data-depth=".5"><img src="assets/collage/standing.webp" alt="aastha standing in a garden, adjusting their glasses" width="960" height="1520" loading="lazy"><i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i></figure>
+    <div class="c-cam" data-depth="1.1" aria-hidden="true">
+      <svg viewBox="0 0 420 420">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b42"/><stop offset=".12" stop-color="#1b1c21"/><stop offset="1" stop-color="#08090c"/></linearGradient><radialGradient id="lg"><stop offset="0" stop-color="#5b6cff"/><stop offset=".25" stop-color="#1a1f55"/><stop offset=".6" stop-color="#0a0b12"/><stop offset="1" stop-color="#15161b"/></radialGradient></defs>
+        <path d="M44 262c-34 40-24 86 40 104s150 34 206-4 70-22 104-46" fill="none" stroke="#0d0e12" stroke-width="13" stroke-linecap="round"/>
+        <rect x="86" y="14" width="214" height="150" rx="8" fill="#0d0e12"/><image href="assets/collage/cam.jpg" x="96" y="23" width="194" height="132" preserveAspectRatio="xMidYMid slice"/>
+        <rect x="112" y="156" width="54" height="16" rx="4" fill="#24252b"/><rect x="232" y="156" width="66" height="16" rx="6" fill="#33343c"/>
+        <rect x="36" y="166" width="316" height="170" rx="20" fill="url(#cg)"/><rect x="36" y="166" width="316" height="170" rx="20" fill="none" stroke="#4a4b55" stroke-width="1.500"/>
+        <circle cx="210" cy="252" r="78" fill="#0c0d11" stroke="#3c3d47" stroke-width="3"/><circle cx="210" cy="252" r="60" fill="none" stroke="#2a2b33" stroke-width="9"/><circle cx="210" cy="252" r="42" fill="url(#lg)"/><ellipse cx="194" cy="234" rx="13" ry="8" fill="#fff" opacity=".55" transform="rotate(-35 194 234)"/>
+        <text x="58" y="208" fill="#fff" font-family="Instrument Serif,serif" font-size="26">aastha</text><rect x="306" y="186" width="28" height="18" rx="4" fill="#e9ecff"/>
+      </svg></div>
+    <svg class="c-sq" viewBox="0 0 70 520" aria-hidden="true"><path d="M30 10c40 26-30 40 4 66s-34 42 2 68-32 42 4 68-34 42 2 68-32 42 4 68-34 42 2 68-14 32 0 60"/></svg>
+    <svg class="c-hi" viewBox="0 0 170 110" aria-hidden="true"><path d="M20 70c-18-8-16-34 4-34s22 26 4 26-16 34 8 34M62 30c-14-22-30-14-22 0s22 8 22 0 24-20 26-6-14 16-26 6zM140 14c16 4 14 22 0 22s-14 22 2 22 14 26-6 24"/><text x="66" y="84">hi!</text></svg>
+    <svg class="c-ch" viewBox="0 0 80 90" aria-hidden="true"><path d="M26 56c-14 0-18 24 0 26s20-24 0-26zM56 50c-14 0-18 24 0 26s20-24 0-26zM26 56C28 34 38 20 50 10c4 14 8 26 6 40M50 10c10-6 20-2 24 4-8 6-18 4-24-4z"/></svg>
+    <span class="c-hrt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></span>
+    <div class="c-say">
+      <h2 id="ct-h" class="mx"><b>GOT A HANDLE?</b><b class="bl">LET'S</b><s>WORK</s><em>on it</em> <u>TOGETHER</u></h2>
+      <p class="c-by"><img src="assets/collage/t4.jpg" alt="" width="240" height="240" loading="lazy"><span>posted now by<b>aastha</b></span><a href="mailto:aastharajputwork@gmail.com?subject=let's%20work">email me</a></p>
+      <p class="c-tx">send me <mark>your handle</mark> and i'll tell you what i'd do with it <mark class="m2">first</mark>. brand, agency, creator or celebrity: <b>come say hi</b>.</p>
+      <p class="mx c-fr"><b>FIND ME</b><b class="bl">HERE</b></p>
+      <ul class="c-lk">
+        <li><a href="mailto:aastharajputwork@gmail.com" aria-label="email aastharajputwork@gmail.com"><i class="ap ap-gm"><svg viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.320 2.690 6 6 6"/><path fill="#34a853" d="M120 108h14c3.320 0 6-2.690 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.420-8.470-11.650-14.400-7.200"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.600-4.200c-5.940-4.450-14.400-.220-14.400 7.200"/></svg></i>aastharajputwork@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/graciensylph/" target="_blank" rel="noopener" aria-label="instagram, @graciensylph"><i class="ap ap-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></i>@graciensylph</a></li>
+        <li><a href="https://www.linkedin.com/in/aastha-singh-rajput-a4829121a" target="_blank" rel="noopener" aria-label="linkedin, aastha singh rajput"><i class="ap ap-li"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i>aastha singh rajput</a></li>
+      </ul>
     </div>
-    <div class="ct-row">
-      <a class="ct glass" href="mailto:aastharajputwork@gmail.com"><span class="mono">email</span>aastharajputwork@gmail.com</a>
-      <a class="ct glass" href="https://www.instagram.com/graciensylph/" target="_blank" rel="noopener"><span class="mono">instagram</span>@graciensylph</a>
-      <a class="ct glass" href="https://www.linkedin.com/in/aastha-singh-rajput-a4829121a" target="_blank" rel="noopener"><span class="mono">linkedin</span>aastha singh rajput</a>
-    </div>
+    <div class="c-rep"><p><b>i reply faster</b> than your <i>group chat.</i></p><p class="mx"><b class="bl">SENSE OF</b><s>HUMOUR</s></p></div>
+    <a class="c-up" href="#top">back to top ↑</a>
   </div>
-  <footer class="foot wrap mono"><span>© 2026 aastha singh rajput</span><span>delhi, india · srcc photo: ratedh2k, cc by-sa 4.0, wikimedia commons</span><a href="#top">back to top ↑</a></footer>
 </section>
 
 </main>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=45"></script>
+<script src="sky.js?v=45"></script>
+<script src="film.js?v=45"></script>
+<script type="module" src="box.js?v=45"></script>
 </body>
 </html>
