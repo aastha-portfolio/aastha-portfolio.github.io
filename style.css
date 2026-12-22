@@ -991,3 +991,28 @@ h3{font-weight:700;font-size:20px;letter-spacing:-.02em}
 .wall .fol .d{fill:currentColor;stroke:none}
 .wall li>a:hover .fol,.wall li>a:focus-visible .fol{background:var(--blue);color:#fff}
 .wall li>a:focus-visible{outline:2px solid var(--blue);outline-offset:6px;border-radius:12px}
+/* closed folder shows only the "when" half, so no word is cut by the folder edge */
+.folder.big .rule b~*{opacity:0;transition:opacity .25s}
+.folder.big:hover .rule b~*,.folder.big:focus-visible .rule b~*,.folder.big:focus-within .rule b~*,.folder.big.open .rule b~*{opacity:1}
+/* open cards are tall enough, and rise far enough, to show the whole rule */
+.fold-w .folder.big .cards>.rule{aspect-ratio:auto;height:auto;min-height:62%;padding:calc(var(--u)*11) calc(var(--u)*10) calc(var(--u)*14);gap:calc(var(--u)*2)}
+.fold-w .rule b+.mono{margin-top:calc(var(--u)*7)}
+.fold-w .rule .mono{font-size:calc(var(--u)*11)}
+.fold-w .rule b,.fold-w .rule em{font-size:calc(var(--u)*15.5)}
+.fold-w .folder.big:hover .cards>*,.fold-w .folder.big:focus-visible .cards>*,.fold-w .folder.big:focus-within .cards>*,.fold-w .folder.big.open .cards>*{transform:translate(calc(-50% + var(--k) * 95%),calc(var(--u) * -62 + var(--k) * var(--k) * 1%)) rotate(calc(var(--k) * 1.6deg))}
+@media (max-width:780px){.fold-w .folder.big:hover .cards>*,.fold-w .folder.big:focus-visible .cards>*,.fold-w .folder.big:focus-within .cards>*,.fold-w .folder.big.open .cards>*{transform:translate(calc(-50% + var(--k) * 97%),calc(var(--u) * -52)) rotate(calc(var(--k) * 1.6deg))}}
+@media (min-width:781px){
+  .fold-w .folder.big{--n:5}
+  .fold-w .folder.big .cards>*:nth-child(n+6){display:none}
+  .fold-w .folder.big .cards>*{transform:translate(calc(-50% + var(--k) * 90%),calc(-6% + var(--k) * var(--k) * 1.5%)) rotate(calc(var(--k) * 1.6deg))}
+}
+/* sylph social wordmark */
+.mark{display:flex;align-items:center;gap:10px;flex:none;color:var(--blue)}
+.mk-s{width:32px;height:32px;display:block;flex:none}
+.mk-w{width:150px;height:auto;display:block;flex:none;transform:translateY(-1px)}
+@media (max-width:780px){.mark{gap:7px}.mk-s{width:28px;height:28px}.mk-w{width:104px}}
+@media (max-width:480px){.mk-w{display:none}.mk-s{width:34px;height:34px}}
+
+/* id card photo */
+.idc-ph img{inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 0;filter:brightness(1.14)}
+@media (max-width:780px){.idc-ph img{width:100%;left:0}}
