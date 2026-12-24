@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>write to your husna</title>
-<meta name="description" content="write a letter to your husna while the song plays, and keep it as a story.">
+<title>retrospect.mp4- write to ur husna</title>
+<meta name="description" content="write an anonymous letter to someone you like.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050603">
-<meta property="og:title" content="write to your husna">
-<meta property="og:description" content="write a letter to your husna while the song plays, and keep it as a story.">
+<meta property="og:title" content="retrospect.mp4- write to ur husna">
+<meta property="og:description" content="write an anonymous letter to someone you like.">
+<meta property="og:site_name" content="retrospect.mp4- write to ur husna">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aastha-portfolio.github.io/write-to-your-husna/share.jpg">
 <meta property="og:url" content="https://aastha-portfolio.github.io/write-to-your-husna/">
@@ -18,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-step="open">
 <img class="bg cover" src="cover.jpg" alt="The Husna cover: a hand holding a pink flower in dark grass">
@@ -27,51 +28,65 @@
 <div class="veil"></div>
 
 <main>
-  <section id="open">
-    <h1>write to your husna</h1>
-    <p>is there someone you’re still waiting for? write them a letter. the song will play while you do.</p>
+  <section id="open" class="front">
+    <h1>write to ur husna</h1>
+    <p>like someone and can’t tell them? write them a letter. we’ll let them know they have a secret admirer, and we won’t say it’s you.</p>
     <button class="btn" id="start">start writing</button>
   </section>
 
-  <section id="write" hidden>
-    <form id="form">
-      <label for="letter">dear husna,</label>
-      <textarea id="letter" maxlength="280" rows="4" dir="auto" placeholder="say it here" autocomplete="off" spellcheck="false"></textarea>
-      <div class="row">
-        <button class="btn" type="submit" id="done" disabled>finish my letter</button>
-        <span id="left" aria-live="polite"></span>
-      </div>
-      <p class="quiet">your letter isn’t saved anywhere. nobody else can read it unless you share or send it.</p>
-    </form>
-    <div class="song"><div id="player"></div></div>
+  <section id="closed" class="front" hidden>
+    <h1 id="hello">someone wrote you a letter</h1>
+    <p id="hellop">it’s from a secret admirer. they didn’t leave their name.</p>
+    <button class="btn" id="openit">open it</button>
   </section>
 
-  <section id="keep" hidden>
-    <img id="story" alt="Your letter as a story">
-    <div class="side">
-      <h2 tabindex="-1">it’s ready to post</h2>
-      <p>put it on your story, add husna from the music sticker and tag <a href="https://www.instagram.com/retrospect.mp4/" target="_blank" rel="noopener">@retrospect.mp4</a>.</p>
-      <div class="acts">
-        <button class="btn" id="share">share it</button>
-        <a class="btn alt" id="save" download="write-to-your-husna.jpg">save the picture</a>
-      </div>
-      <form id="send">
-        <h3>send it to them</h3>
-        <p>we’ll mention them in our story, so they get a notification that someone wrote them a letter. the story won’t show what you wrote. if they reply, we’ll dm it to them.</p>
-        <label for="handle">their instagram</label>
-        <div class="row"><span class="at"><i>@</i><input id="handle" maxlength="31" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></span><button class="btn alt" type="submit">send it to us</button></div>
-        <p class="quiet" id="note" aria-live="polite">we read every letter first and don’t send on anything mean. please don’t use this for someone who’s asked you to stop contacting them.</p>
-        <textarea id="copy" readonly hidden rows="4" aria-label="your message to paste"></textarea>
-      </form>
-      <div class="links">
-        <button id="edit">change something</button>
-        <button id="again">write another one</button>
-        <a href="https://open.spotify.com/track/7iO4zKxWyFy2AAcGM4klle" target="_blank" rel="noopener">hear husna on spotify</a>
-      </div>
+  <section id="write" class="page" hidden>
+    <form id="form">
+      <div class="dear"><span>dear husna</span><input id="name" maxlength="20" placeholder="their name" aria-label="their first name" autocomplete="off" spellcheck="false"></div>
+      <textarea id="letter" maxlength="280" rows="4" dir="auto" placeholder="say it here" aria-label="your letter" autocomplete="off" spellcheck="false"></textarea>
+      <span id="left" aria-live="polite"></span>
+      <label for="handle">their instagram</label>
+      <div class="row"><span class="at"><i>@</i><input id="handle" maxlength="60" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></span><button class="btn" type="submit" id="done">finish my letter</button></div>
+      <p class="quiet" id="note" aria-live="polite">don’t sign it if you want to stay a secret. please don’t write to someone who’s asked you to stop contacting them.</p>
+    </form>
+    <div class="song"></div>
+  </section>
+
+  <section id="sent" hidden>
+    <h2 tabindex="-1">one last step</h2>
+    <p id="sentp"></p>
+    <textarea id="copy" readonly rows="4" aria-label="your message to paste"></textarea>
+    <a class="btn" id="chat" target="_blank" rel="noopener">open our instagram chat</a>
+    <p class="quiet">we read every letter first and don’t send anything mean. we’ll see which account it came from, but we won’t tell them.</p>
+    <div class="links">
+      <a id="peek" target="_blank" rel="noopener">see what they’ll see</a>
+      <button id="edit">change something</button>
+      <button id="again">write to someone else</button>
     </div>
+  </section>
+
+  <section id="read" class="page" hidden>
+    <article>
+      <h2 tabindex="-1" id="dear" dir="auto"></h2>
+      <p id="text" dir="auto"></p>
+      <p class="from">from your secret admirer</p>
+    </article>
+    <aside>
+      <div class="song"></div>
+      <div class="acts">
+        <button class="btn" id="share">post it on my story</button>
+        <a class="btn" id="save" download="a-letter-for-me.jpg">save it for my story</a>
+      </div>
+      <p class="quiet">add husna from the music sticker and tag <a href="https://www.instagram.com/retrospect.mp4/" target="_blank" rel="noopener">@retrospect.mp4</a>.</p>
+      <div class="links">
+        <a href="https://aastha-portfolio.github.io/write-to-your-husna/">write to ur husna</a>
+        <a href="https://open.spotify.com/track/7iO4zKxWyFy2AAcGM4klle" target="_blank" rel="noopener">hear husna on spotify</a>
+        <a id="stop" target="_blank" rel="noopener">don’t want letters? tell us</a>
+      </div>
+    </aside>
   </section>
 </main>
 <footer>an idea for retrospect by <a href="https://www.instagram.com/sylph.social/" target="_blank" rel="noopener">sylph social</a></footer>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

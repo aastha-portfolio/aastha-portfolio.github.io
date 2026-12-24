@@ -6,7 +6,7 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 function go(step) {
   body.dataset.step = step;
-  for (const s of ["open", "write", "keep"]) $(s).hidden = s !== step;
+  for (const s of ["open", "closed", "write", "sent", "read"]) $(s).hidden = s !== step;
   scrollTo(0, 0);
 }
 
@@ -15,6 +15,7 @@ let player;
 function song() {
   if (player) { player.playVideo?.(); return; }
   player = {};
+  document.querySelector(`#${body.dataset.step} .song`).innerHTML = '<div id="player"></div>';
   window.onYouTubeIframeAPIReady = () => {
     player = new YT.Player("player", {
       width: 220, height: 220, videoId: "ScvKb5IqQBI", host: "https://www.youtube-nocookie.com",
@@ -29,7 +30,7 @@ function song() {
 
 /* flowers: one opens for every few letters */
 const canvas = $("garden"), g = canvas.getContext("2d");
-let flowers = [], raf = 0, seed = 7;
+let opened = null, flowers = [], raf = 0, seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function spot() {
   // keep the middle, where people write, mostly clear
@@ -72,7 +73,7 @@ function draw(now) {
 }
 const paint = () => { if (!raf) raf = requestAnimationFrame(draw); };
 function grow() {
-  const want = Math.min(34, Math.ceil(letter.value.trim().length / 7));
+  const want = Math.min(34, Math.ceil((opened ? 170 : letter.value.trim().length) / 7));
   while (flowers.length < want) flowers.push({ ...spot(), r: 18 + rnd() * 20, turn: rnd() * 6.3, tone: rnd() > .5, born: performance.now() });
   flowers.length = Math.min(flowers.length, want);
   paint();
@@ -84,11 +85,26 @@ function fit() { letter.style.height = "auto"; letter.style.height = letter.scro
 function typed() {
   fit(); grow();
   const n = 280 - letter.value.length;
-  $("done").disabled = !letter.value.trim();
   $("left").textContent = n <= 60 ? `${n} letters left` : "";
 }
 letter.addEventListener("input", typed);
-$("start").onclick = () => { go("write"); song(); letter.focus({ preventScroll: true }); fit(); };
+$("start").onclick = () => { go("write"); song(); $("name").focus({ preventScroll: true }); fit(); };
+
+/* the whole letter lives inside its link, after the #, so it is never stored or sent to a server */
+const LINK = location.origin + location.pathname.replace(/(letter\/)?(index\.html)?$/, "") + "letter/#";
+const pipe = async (bytes, s) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(s)).arrayBuffer());
+const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+async function seal(name, text) {
+  const raw = new TextEncoder().encode(JSON.stringify([name, text]));
+  try { return "1" + b64(await pipe(raw, new CompressionStream("deflate-raw"))); } catch { return "0" + b64(raw); }
+}
+async function unseal(s) {
+  let u = unb64(s.slice(1)); if (s[0] === "1") u = await pipe(u, new DecompressionStream("deflate-raw"));
+  const [name, text] = JSON.parse(new TextDecoder().decode(u));
+  if (typeof name !== "string" || typeof text !== "string" || !text) throw 0;
+  return { name: name.slice(0, 20), text: text.slice(0, 280) };
+}
 
 /* the story picture, made on this device */
 const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -110,9 +126,9 @@ function lines(c, text, max) {
   return out;
 }
 let file, url;
-async function makeStory() {
-  const text = letter.value.trim().replace(/\n{3,}/g, "\n\n"), font = '"Tiro Devanagari Hindi","Gulzar",serif';
-  const [bg] = await Promise.all([load("grass.jpg"), document.fonts.load(`60px "Tiro Devanagari Hindi"`, "aह" + text), document.fonts.load(`60px Gulzar`, text), document.fonts.load("600 40px Mukta", "a")]);
+async function makeStory({ name, text }) {
+  const font = '"Tiro Devanagari Hindi","Gulzar",serif';
+  const [bg] = await Promise.all([load("grass.jpg"), document.fonts.load(`60px "Tiro Devanagari Hindi"`, "aह" + name + text), document.fonts.load(`60px Gulzar`, name + text), document.fonts.load("600 40px Mukta", "a")]);
   const c = Object.assign(document.createElement("canvas"), { width: 1080, height: 1920 }), x = c.getContext("2d");
   x.fillStyle = "#050603"; x.fillRect(0, 0, 1080, 1920);
   x.drawImage(bg, -640, 110, 2300, 2300);
@@ -122,43 +138,56 @@ async function makeStory() {
   const spots = [[110, 1400, 46], [235, 1500, 34], [960, 1560, 42], [330, 1390, 26], [800, 1590, 28], [80, 1580, 30], [420, 1560, 24]];
   spots.slice(0, Math.max(2, Math.min(7, Math.round(flowers.length / 3)))).forEach(([a, b, r], i) => flower(x, a, b, r, i * 1.3, 1, i % 2));
   x.fillStyle = "#f6f4ee"; x.textBaseline = "alphabetic";
-  x.font = `112px ${font}`; x.fillText("dear husna,", 90, 350);
+  let top = 112; const head = `dear husna ${name},`;
+  do x.font = `${top}px ${font}`; while (x.measureText(head).width > 900 && (top -= 2) > 40);
+  x.fillText(head, 90, 350);
   const rtl = /^[^A-Za-z\u0900-\u097F]*[\u0590-\u08FF]/.test(text), tall = /[\u0600-\u06FF]/.test(text) ? 1.95 : 1.36;
   let size = 76, ls;
   for (; size >= 30; size -= 2) { x.font = `${size}px ${font}`; ls = lines(x, text, 900); if (ls.length * size * tall <= 800) break; }
   x.direction = rtl ? "rtl" : "ltr"; x.textAlign = rtl ? "right" : "left";
   ls.forEach((l, i) => x.fillText(l, rtl ? 990 : 90, 350 + size * .55 + (i + 1) * size * tall));
   x.direction = "ltr"; x.textAlign = "left";
-  x.font = "600 40px Mukta,sans-serif"; x.fillText("husna by retrospect", 90, 1690);
+  x.font = "600 40px Mukta,sans-serif"; x.fillText("from a secret admirer", 90, 1690);
   x.textAlign = "right"; x.fillText("@retrospect.mp4", 990, 1690);
   const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .92));
   if (url) URL.revokeObjectURL(url);
-  url = URL.createObjectURL(blob); file = new File([blob], "write-to-your-husna.jpg", { type: "image/jpeg" });
-  $("story").src = url; $("save").href = url;
+  url = URL.createObjectURL(blob); file = new File([blob], "a-letter-for-me.jpg", { type: "image/jpeg" });
+  $("save").href = url;
   $("share").hidden = !navigator.canShare?.({ files: [file] });
   $("save").classList.toggle("alt", !$("share").hidden);
 }
+/* finishing a letter: it reaches us as a dm from the person who wrote it */
 $("form").onsubmit = async e => {
-  e.preventDefault(); if (!letter.value.trim()) return;
-  const b = $("done"); b.disabled = true;
-  try { await makeStory(); go("keep"); document.querySelector("h2").focus({ preventScroll: true }); }
-  catch { $("left").textContent = "the picture didn’t load. check your internet and try again."; }
-  b.disabled = false;
-};
-$("share").onclick = () => navigator.share({ files: [file] }).catch(() => {});
-$("edit").onclick = () => { go("write"); fit(); letter.focus(); };
-$("again").onclick = () => { $("handle").value = ""; $("copy").hidden = true; letter.value = ""; flowers = []; paint(); go("write"); typed(); letter.focus(); };
-
-/* send it to them: the letter reaches us as a dm from the person who wrote it, nothing is stored here */
-$("send").onsubmit = async e => {
   e.preventDefault();
+  const name = $("name").value.trim().replace(/\s+/g, " "), text = letter.value.trim().replace(/\n{3,}/g, "\n\n");
   const who = $("handle").value.trim().replace(/^.*instagram\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "").toLowerCase();
-  if (!/^[a-z0-9._]{1,30}$/.test(who)) { $("note").textContent = "that doesn’t look like an instagram username. check it and try again."; $("handle").focus(); return; }
+  const miss = (id, m) => { $("note").textContent = m; $(id).focus(); };
+  if (!name) return miss("name", "add their first name.");
+  if (!text) return miss("letter", "your letter is still empty.");
+  if (!/^[a-z0-9._]{1,30}$/.test(who)) return miss("handle", "that doesn’t look like an instagram username. check it and try again.");
   $("handle").value = who;
-  const msg = `a letter for @${who}\n\ndear husna,\n${letter.value.trim()}`, box = $("copy");
+  const link = LINK + await seal(name, text), msg = `a letter for @${who}\n${link}`;
   let copied = false;
   try { await navigator.clipboard.writeText(msg); copied = true; } catch {}
-  box.value = msg; box.hidden = copied;
-  $("note").innerHTML = `${copied ? "your letter is copied." : "copy the text below."} <a href="https://ig.me/m/${US}" target="_blank" rel="noopener">open our instagram chat</a>, paste it and press send. we’ll take it from there.`;
-  if (!copied) box.select();
+  $("copy").value = msg; $("copy").hidden = copied;
+  $("sentp").textContent = `${copied ? `your letter to ${name} is copied.` : "copy the message below."} paste it in our instagram chat and press send. we’ll tell ${name} they have a secret admirer.`;
+  $("chat").href = "https://ig.me/m/" + US; $("peek").href = link;
+  go("sent"); document.querySelector("#sent h2").focus({ preventScroll: true }); if (!copied) $("copy").select();
 };
+$("edit").onclick = () => { go("write"); fit(); letter.focus(); };
+$("again").onclick = () => { for (const id of ["name", "letter", "handle"]) $(id).value = ""; flowers = []; paint(); go("write"); typed(); $("name").focus(); };
+
+/* opening a letter */
+$("share").onclick = () => navigator.share({ files: [file] }).catch(() => {});
+$("stop").href = "https://ig.me/m/" + US;
+async function arrive() {
+  if (!/\/letter\/(index\.html)?$/.test(location.pathname)) return;
+  opened = null; go("closed");
+  try { opened = await unseal(location.hash.slice(1)); }
+  catch { $("hello").textContent = "this letter didn’t open"; $("hellop").textContent = "the link looks cut off. go back to your message and tap it again."; $("openit").hidden = true; return; }
+  $("openit").hidden = false;
+  $("hello").textContent = `${opened.name}, someone wrote you a letter`; $("hello").dir = "auto";
+  $("dear").textContent = `dear husna ${opened.name},`; $("text").textContent = opened.text;
+}
+$("openit").onclick = () => { go("read"); song(); grow(); $("dear").focus({ preventScroll: true }); makeStory(opened).catch(() => { $("share").hidden = $("save").hidden = true; }); };
+addEventListener("hashchange", arrive); arrive();
