@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>write to your husna</title>
+<meta name="description" content="write a letter to your husna while the song plays, and keep it as a story.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050603">
+<meta property="og:title" content="write to your husna">
+<meta property="og:description" content="write a letter to your husna while the song plays, and keep it as a story.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aastha-portfolio.github.io/write-to-your-husna/share.jpg">
+<meta property="og:url" content="https://aastha-portfolio.github.io/write-to-your-husna/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&family=Mukta:wght@400;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body data-step="open">
+<img class="bg cover" src="cover.jpg" alt="The Husna cover: a hand holding a pink flower in dark grass">
+<img class="bg grass" src="grass.jpg" alt="">
+<canvas id="garden" aria-hidden="true"></canvas>
+<div class="veil"></div>
+
+<main>
+  <section id="open">
+    <h1>write to your husna</h1>
+    <p>is there someone you’re still waiting for? write them a letter. the song will play while you do.</p>
+    <button class="btn" id="start">start writing</button>
+  </section>
+
+  <section id="write" hidden>
+    <form id="form">
+      <label for="letter">dear husna,</label>
+      <textarea id="letter" maxlength="280" rows="4" dir="auto" placeholder="say it here" autocomplete="off" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="btn" type="submit" id="done" disabled>finish my letter</button>
+        <span id="left" aria-live="polite"></span>
+      </div>
+      <p class="quiet">your letter isn’t saved anywhere. nobody else can read it unless you share or send it.</p>
+    </form>
+    <div class="song"><div id="player"></div></div>
+  </section>
+
+  <section id="keep" hidden>
+    <img id="story" alt="Your letter as a story">
+    <div class="side">
+      <h2 tabindex="-1">it’s ready to post</h2>
+      <p>put it on your story, add husna from the music sticker and tag <a href="https://www.instagram.com/retrospect.mp4/" target="_blank" rel="noopener">@retrospect.mp4</a>.</p>
+      <div class="acts">
+        <button class="btn" id="share">share it</button>
+        <a class="btn alt" id="save" download="write-to-your-husna.jpg">save the picture</a>
+      </div>
+      <form id="send">
+        <h3>send it to them</h3>
+        <p>we’ll mention them in our story, so they get a notification that someone wrote them a letter. the story won’t show what you wrote. if they reply, we’ll dm it to them.</p>
+        <label for="handle">their instagram</label>
+        <div class="row"><span class="at"><i>@</i><input id="handle" maxlength="31" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></span><button class="btn alt" type="submit">send it to us</button></div>
+        <p class="quiet" id="note" aria-live="polite">we read every letter first and don’t send on anything mean. please don’t use this for someone who’s asked you to stop contacting them.</p>
+        <textarea id="copy" readonly hidden rows="4" aria-label="your message to paste"></textarea>
+      </form>
+      <div class="links">
+        <button id="edit">change something</button>
+        <button id="again">write another one</button>
+        <a href="https://open.spotify.com/track/7iO4zKxWyFy2AAcGM4klle" target="_blank" rel="noopener">hear husna on spotify</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>an idea for retrospect by <a href="https://www.instagram.com/sylph.social/" target="_blank" rel="noopener">sylph social</a></footer>
+<script src="app.js?v=1"></script>
+</body>
+</html>
